@@ -443,4 +443,4 @@ if (resourceSearch && noResources) {
     resourceSearch.addEventListener("input", updateResources);
 }
 
-
+console.log("CampusConnect loaded successfully!");
