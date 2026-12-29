@@ -450,40 +450,42 @@ const formFeedback = document.getElementById("formFeedback");
 const submitBtn = document.getElementById("submitBtn");
 
 if (contactForm && formFeedback) {
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const formData = new FormData(contactForm);
+        const payload = Object.fromEntries(formData.entries());
+
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.textContent = "Sending...";
         }
 
-        fetch("https://formsubmit.co/ajax/sravankumar5789@gmail.com", {
-            method: "POST",
-            body: formData,
-            headers: {
-                Accept: "application/json"
-            }
-        })
-        .then((response) => {
+        try {
+            const response = await fetch("https://formsubmit.co/ajax/sravankumar5789@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
             if (response.ok) {
-                formFeedback.textContent = "Thanks! Your message has been sent to our team.";
+                formFeedback.textContent = "Thanks! Your message has been sent successfully.";
                 formFeedback.style.background = "#dcfce7";
                 formFeedback.style.color = "#166534";
                 formFeedback.hidden = false;
                 contactForm.reset();
             } else {
-                throw new Error("Submission failed");
+                throw new Error("Server returned an error");
             }
-        })
-        .catch(() => {
+        } catch (error) {
             formFeedback.textContent = "Something went wrong. Please try again in a moment.";
             formFeedback.style.background = "#fee2e2";
             formFeedback.style.color = "#991b1b";
             formFeedback.hidden = false;
-        })
-        .finally(() => {
+        } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;
                 submitBtn.textContent = "Send Message →";
@@ -491,7 +493,6 @@ if (contactForm && formFeedback) {
             setTimeout(() => {
                 formFeedback.hidden = true;
             }, 5000);
-        });
+        }
     });
 }
-
