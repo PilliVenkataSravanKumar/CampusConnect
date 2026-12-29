@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Resources (Sem 1–8) | CampusConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Campus<span>Connect.</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="resources.html" class="active">Resources (Sem 1–8)</a></li>
+            <li><a href="contact.html">Clubs & Contact</a></li>
+            <li><a href="https://www.nits.ac.in/" target="_blank" rel="noopener">NIT Silchar ↗</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark Mode">🌙</button>
+            <a href="contact.html" class="nav-button">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="content-section page-fill">
+        <div class="section-heading">
+            <p class="tagline">SEMESTERS 1 TO 8</p>
+            <h2>Study Resources</h2>
+            <p>Sign in with your <strong>college email ID</strong> to access all semester notes, PYQs & materials on Google Drive.</p>
+        </div>
+
+        <div class="resource-search">
+            <input type="search" id="resourceSearch" placeholder="Search notes, question papers, semester, links...">
+        </div>
+
+        <div class="filter-buttons" id="resourceFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="notes">Sem 1–8 Notes</button>
+            <button class="filter-btn" data-filter="papers">Question Papers</button>
+            <button class="filter-btn" data-filter="links">Official Links</button>
+        </div>
+
+        <div class="resource-grid">
+            <a href="https://drive.google.com/drive/folders/1wNJXS_LYQd8LEFgVBRwijTpOtL2MK5Qh?usp=drive_link" target="_blank" rel="noopener" class="resource-card" data-category="notes">
+                <span>📖</span>
+                <h3>Sem 1–8 Lecture Notes</h3>
+                <p>Open the shared Drive folder (requires college email login).</p>
+                <span class="card-cta">Open Drive Folder →</span>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1wNJXS_LYQd8LEFgVBRwijTpOtL2MK5Qh?usp=drive_link" target="_blank" rel="noopener" class="resource-card" data-category="papers">
+                <span>📝</span>
+                <h3>PYQ & Question Papers</h3>
+                <p>Practice mid-sem and end-sem question papers across all branches.</p>
+                <span class="card-cta">Open Drive Folder →</span>
+            </a>
+
+            <a href="https://www.nits.ac.in/" target="_blank" rel="noopener" class="resource-card" data-category="links">
+                <span>🌐</span>
+                <h3>NIT Silchar Website</h3>
+                <p>Official academic calendar, notices, syllabus & ERP links.</p>
+                <span class="card-cta">Visit nits.ac.in →</span>
+            </a>
+        </div>
+
+        <p id="noResources" class="empty-message" hidden>No resources found.</p>
+    </section>
+
+    <footer>
+        <h2>Campus<span>Connect.</span></h2>
+        <p>Your College. Your Community. Your Hub.</p>
+        <p class="footer-copy">© 2026 CampusConnect. Built for students, by students.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

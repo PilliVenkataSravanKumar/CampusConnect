@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | CampusConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Campus<span>Connect.</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="events.html" class="active">Events</a></li>
+            <li><a href="resources.html">Resources (Sem 1–8)</a></li>
+            <li><a href="contact.html">Clubs & Contact</a></li>
+            <li><a href="https://www.nits.ac.in/" target="_blank" rel="noopener">NIT Silchar ↗</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark Mode">🌙</button>
+            <a href="contact.html" class="nav-button">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="events-section page-fill">
+        <div class="section-heading">
+            <p class="tagline">SAVE THE DATE</p>
+            <h2>Upcoming Events</h2>
+            <p>Learn, participate and make memories at NIT Silchar.</p>
+        </div>
+
+        <div class="filter-buttons" id="eventFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="technical">Technical</button>
+            <button class="filter-btn" data-filter="cultural">Cultural</button>
+            <button class="filter-btn" data-filter="academic">Academic</button>
+        </div>
+
+        <div class="event-grid">
+            <article class="event-card" data-category="cultural">
+                <div class="event-image cultural">🎭</div>
+                <div class="event-info">
+                    <span>CULTURAL</span>
+                    <h3>Incandescence 2027</h3>
+                    <p>Flagship annual cultural fest featuring music, dance, drama and art (4–7 Feb 2027).</p>
+                    <button class="details-btn" data-event="incandescence">View Details →</button>
+                </div>
+            </article>
+
+            <article class="event-card" data-category="technical">
+                <div class="event-image tech">💻</div>
+                <div class="event-info">
+                    <span>TECHNICAL</span>
+                    <h3>Technoesis</h3>
+                    <p>Gymkhana's annual techno-management fest celebrating innovation (29 Oct – 1 Nov 2026).</p>
+                    <button class="details-btn" data-event="technoesis">View Details →</button>
+                </div>
+            </article>
+
+            <article class="event-card" data-category="academic">
+                <div class="event-image workshop">📅</div>
+                <div class="event-info">
+                    <span>ACADEMIC</span>
+                    <h3>Even Sem Registration</h3>
+                    <p>Complete registration and check your provisional roll sheet (4–6 Jan 2027).</p>
+                    <button class="details-btn" data-event="even-sem-reg">View Details →</button>
+                </div>
+            </article>
+        </div>
+
+        <p id="noEvents" class="empty-message" hidden>No events found.</p>
+    </section>
+
+    <footer>
+        <h2>Campus<span>Connect.</span></h2>
+        <p>Your College. Your Community. Your Hub.</p>
+        <p class="footer-copy">© 2026 CampusConnect. Built for students, by students.</p>
+    </footer>
+
+    <dialog id="eventDialog">
+        <div class="dialog-content">
+            <button class="close-dialog" id="closeDialog" aria-label="Close">×</button>
+            <span class="dialog-badge" id="dialogCategory">EVENT</span>
+            <h2 id="dialogTitle">Event Details</h2>
+            <div class="dialog-meta">
+                <p><strong>📅 Date:</strong> <span id="dialogDate">TBA</span></p>
+                <p><strong>📍 Venue:</strong> <span id="dialogVenue">NIT Silchar Campus</span></p>
+            </div>
+            <p id="dialogDescription">More information about this event will be announced soon.</p>
+            <button class="primary-button full-width" id="dialogDone">Close</button>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>

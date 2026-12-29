@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clubs & Contact | CampusConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Campus<span>Connect.</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="resources.html">Resources (Sem 1–8)</a></li>
+            <li><a href="contact.html" class="active">Clubs & Contact</a></li>
+            <li><a href="https://www.nits.ac.in/" target="_blank" rel="noopener">NIT Silchar ↗</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark Mode">🌙</button>
+            <a href="contact.html" class="nav-button">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="clubs-section" style="margin-top: 50px;">
+        <div>
+            <p class="tagline">BE PART OF SOMETHING</p>
+            <h2>Find Your Community.</h2>
+            <p>Connect with technical and cultural clubs across NIT Silchar, learn new skills and collaborate on real-world projects.</p>
+        </div>
+        <a href="#contactForm" class="primary-button">Get in Touch →</a>
+    </section>
+
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="tagline">GET IN TOUCH</p>
+            <h2>Contact CampusConnect</h2>
+            <p>Have an event to add, updated notes, or feedback? Drop a message.</p>
+        </div>
+
+        <div class="contact-card">
+            <form id="contactForm" action="https://formsubmit.co/sravankumar5789@gmail.com" method="POST">
+                <!-- Optional FormSubmit settings -->
+                <input type="hidden" name="_subject" value="New Message from CampusConnect!">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">College Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@nits.ac.in" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+                </div>
+                <button type="submit" class="primary-button full-width" id="submitBtn">Send Message →</button>
+            </form>
+            <p id="formFeedback" class="form-feedback" hidden>Thanks! Your message has been sent to our team.</p>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Campus<span>Connect.</span></h2>
+        <p>Your College. Your Community. Your Hub.</p>
+        <p class="footer-copy">© 2026 CampusConnect. Built for students, by students.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

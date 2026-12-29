@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar | CampusConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Campus<span>Connect.</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="calendar.html" class="active">Calendar</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="resources.html">Resources (Sem 1–8)</a></li>
+            <li><a href="contact.html">Clubs & Contact</a></li>
+            <li><a href="https://www.nits.ac.in/" target="_blank" rel="noopener">NIT Silchar ↗</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark Mode">🌙</button>
+            <a href="contact.html" class="nav-button">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="calendar-showcase page-fill">
+        <div class="section-heading light-heading">
+            <p class="tagline">ACADEMIC CALENDAR 2026–27 & HOLIDAYS</p>
+            <h2>Event Calendar & Notifications</h2>
+            <p>Click any highlighted date range to view details or browse months using the arrows.</p>
+        </div>
+
+        <div class="glass-dashboard">
+            <div class="glass-panel calendar-panel">
+                <div class="panel-header">
+                    <h3>Event Calendar</h3>
+                    <span class="panel-dots">•••</span>
+                </div>
+
+                <div class="calendar-nav">
+                    <button id="prevMonth" aria-label="Previous month">‹</button>
+                    <h4 id="monthYear">January 2027</h4>
+                    <button id="nextMonth" aria-label="Next month">›</button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                </div>
+
+                <div class="calendar-days" id="calendarDays"></div>
+
+                <div class="calendar-legend">
+                    <span><i class="dot fest-dot"></i> Fest / Event</span>
+                    <span><i class="dot exam-dot"></i> Exams</span>
+                    <span><i class="dot holiday-dot"></i> Gazetted Holiday</span>
+                    <span><i class="dot restricted-dot"></i> Restricted Holiday</span>
+                    <span><i class="dot academic-dot"></i> Academic / Break</span>
+                </div>
+            </div>
+
+            <div class="glass-panel notifications-panel">
+                <div class="panel-header">
+                    <h3>Notifications</h3>
+                    <span class="panel-dots">•••</span>
+                </div>
+
+                <div class="notification-list" id="notificationList"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Campus<span>Connect.</span></h2>
+        <p>Your College. Your Community. Your Hub.</p>
+        <p class="footer-copy">© 2026 CampusConnect. Built for students, by students.</p>
+    </footer>
+
+    <dialog id="eventDialog">
+        <div class="dialog-content">
+            <button class="close-dialog" id="closeDialog" aria-label="Close">×</button>
+            <span class="dialog-badge" id="dialogCategory">EVENT</span>
+            <h2 id="dialogTitle">Event Details</h2>
+            <div class="dialog-meta">
+                <p><strong>📅 Date:</strong> <span id="dialogDate">TBA</span></p>
+                <p><strong>📍 Venue:</strong> <span id="dialogVenue">NIT Silchar Campus</span></p>
+            </div>
+            <p id="dialogDescription">More information about this event will be announced soon.</p>
+            <button class="primary-button full-width" id="dialogDone">Close</button>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
